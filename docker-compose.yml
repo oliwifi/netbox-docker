@@ -42,7 +42,7 @@ services:
       timeout: 30s
       interval: 10s
       retries: 5
-    env_file: env/postgres.env
+    env_file: - /opt/netbox/env/postgres.env
     volumes:
       - netbox-postgres:/var/lib/postgresql
 
@@ -59,7 +59,7 @@ services:
       timeout: 3s
       interval: 1s
       retries: 5
-    env_file: env/redis.env
+    env_file: - /opt/netbox/env/redis.env
     volumes:
       - netbox-redis-data:/data
   redis-cache:
@@ -69,7 +69,7 @@ services:
       - -c # this is to evaluate the $REDIS_PASSWORD from the env
       - valkey-server --requirepass $$REDIS_PASSWORD ## $$ because of docker-compose
     healthcheck: *redis-healthcheck
-    env_file: env/redis-cache.env
+    env_file: - /opt/netbox/env/redis-cache.env
     volumes:
       - netbox-redis-cache-data:/data
 
