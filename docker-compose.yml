@@ -5,7 +5,8 @@ services:
       - postgres
       - redis
       - redis-cache
-    env_file: - /opt/env/netbox.env
+    env_file:
+      - /opt/netbox/env/netbox.env
     user: "netbox:root"
     healthcheck:
       test: /opt/netbox/health.sh
