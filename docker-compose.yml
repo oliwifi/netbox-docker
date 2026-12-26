@@ -5,7 +5,7 @@ services:
       - postgres
       - redis
       - redis-cache
-    env_file: env/netbox.env
+    env_file: - /opt/env/netbox.env
     user: "netbox:root"
     healthcheck:
       test: /opt/netbox/health.sh
@@ -13,7 +13,7 @@ services:
       timeout: 3s
       interval: 15s
     volumes:
-      - ./configuration:/etc/netbox/config:z,ro
+      - /opt/netbox/configuration:/etc/netbox/config:z,ro
       - netbox-media-files:/opt/netbox/netbox/media:rw
       - netbox-reports-files:/opt/netbox/netbox/reports:rw
       - netbox-scripts-files:/opt/netbox/netbox/scripts:rw
